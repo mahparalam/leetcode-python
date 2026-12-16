@@ -1,3 +1,5 @@
+# use one dict and count down, instead of building two dicts.
+# Complexity: O(n) time. Space is O(1), because there are at most 26 letters.
 def is_anagram(s: str, t: str) -> bool:
     """
     Determines if two strings are anagrams of each other.
@@ -23,7 +25,9 @@ def is_anagram(s: str, t: str) -> bool:
 
     return True
 
+
 if __name__ == "__main__":
     assert is_anagram("anagram", "nagaram") is True
     assert is_anagram("rat", "car") is False
+    assert is_anagram("", "") is True
     print("all tests passed")
