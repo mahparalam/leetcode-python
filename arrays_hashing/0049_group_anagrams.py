@@ -1,3 +1,4 @@
+# Complexity : O(n · k log k) time, where n is the number of words and k is the longest word length, because each word gets sorted. Space is O(n · k).
 def group_anagrams(strs: list[str]) -> list[list[str]]:
     """
     Groups anagrams from the given list of strings.
@@ -17,6 +18,16 @@ def group_anagrams(strs: list[str]) -> list[list[str]]:
         anagrams[key].append(s)
     return list(anagrams.values())
 
+
+"""
+Another solution: 
+
+    A faster key, O(n · k): instead of sorting, count the 26 letters and use that count as the key:
+    count = [0] * 26
+    for c in s:
+        count[ord(c) - ord("a")] += 1
+    key = tuple(count)   # lists can't be dict keys, tuples can
+"""
 
 if __name__ == "__main__":
     result = group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"])
